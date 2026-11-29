@@ -11,7 +11,7 @@ machine.  It does not require you have SSH running.
   become: true
   roles:
     - role: hax0rbana_adam.systemd_override
-      systemd_override_sevice: "tmp.mount.service"
+      systemd_override_sevice: "tmp.mount"
       systemd_override_content: |
         [Mount]
         What=tmpfs
