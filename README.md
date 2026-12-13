@@ -11,7 +11,7 @@ machine.  It does not require you have SSH running.
   become: true
   roles:
     - role: hax0rbana_adam.systemd_override
-      systemd_override_sevice: "tmp.mount"
+      systemd_override_service: "tmp.mount"
       systemd_override_content: |
         [Mount]
         What=tmpfs
@@ -29,7 +29,7 @@ whatever hosts are in your inventory.
   remote_user: root
   roles:
     - role: hax0rbana_adam.systemd_override
-      systemd_override_sevice: "nginx.service"
+      systemd_override_service: "nginx.service"
       systemd_override_content: |
         [Service]
         Restart=on-failure

@@ -1,17 +1,17 @@
 - name: Creating an override directory for the override
   ansible.builtin.file:
-    path: /etc/systemd/system/{{ systemd_override_sevice }}.d
+    path: /etc/systemd/system/{{ systemd_override_service }}.d
     state: directory
     owner: root
     group: root
     mode: '0755'
 
-- name: Setting override file for {{ systemd_override_sevice }}
+- name: Setting override file for {{ systemd_override_service }}
   ansible.builtin.copy:
     content: "{{ systemd_override_content }}"
-    dest: /etc/systemd/system/{{ systemd_override_sevice }}.d/override.conf
+    dest: /etc/systemd/system/{{ systemd_override_service }}.d/override.conf
     owner: root
     group: root
     mode: '0644'
   # We restart the service is something changed to ensure the override is active
-  notify: "Restart service {{ systemd_override_sevice }}"
+  notify: "Restart service {{ systemd_override_service }}"
