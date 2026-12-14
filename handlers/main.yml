@@ -1,4 +1,4 @@
-- name: "Restart service {{ systemd_override_service }}"
+- name: "Restart service"
   ansible.builtin.systemd_service:
     name: "{{ systemd_override_service }}"
     state: restarted
